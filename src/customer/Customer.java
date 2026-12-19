@@ -1,20 +1,27 @@
 package customer;
 
 public class Customer {
-    private int id;
+    private static int nextId = 1;
+
+    private final int id;
     private String firstName;
     private String lastName;
     private String email;
     private String phone;
     private String password;
-    public Customer(String firstName,String lastName, String email,String phone,String password){
-        this.firstName=firstName;
-        this.lastName=lastName;
-        this.email=email;
-        this.phone=phone;
-        this.password=password;
 
+    public Customer(String firstName, String lastName, String email,
+                    String phone, String password) {
+        this.id = nextId++;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.phone = phone;
+        this.password = password;
+    }
 
+    public int getId() {
+        return id;
     }
 
     public String getFirstName() {
@@ -33,10 +40,7 @@ public class Customer {
         return phone;
     }
 
-    public int getId() {
-        return id;
+    public boolean matchPassword(String enteredPassword) {
+        return enteredPassword.equals(password);
     }
-      public boolean matchPassword(String enteredPassword){
-        return  enteredPassword.equals(password);
-      }
 }
