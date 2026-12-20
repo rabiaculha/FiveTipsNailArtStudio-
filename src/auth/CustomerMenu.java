@@ -18,28 +18,29 @@ public class CustomerMenu {
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
-            System.out.println("1-register, 2-login, 0-exit");
+            System.out.println("1-register, 2-login, 3-exit");
             System.out.println("Please enter your choice:");
             String choice = scanner.nextLine();
 
             if (choice.equals("1")) {
-                Register register = new Register();
-                Customer customer = register.register(scanner);
-                customers.add(customer);
+                AuthAction action = new Register(customers);
+                action.run(scanner);
                 System.out.println("Registration successful.");
             } else if (choice.equals("2")) {
-                Login login = new Login(customers);
-                Customer customer = login.login(scanner);
+                AuthAction action = new Login(customers);
+                Customer loggedInCustomer = action.run(scanner);
 
-                if (customer != null) {
-                    System.out.println("Welcome " + customer.getFirstName());
+                if (loggedInCustomer != null) {
+                    System.out.println("Welcome, " + loggedInCustomer.getFirstName());
+                    System.out.println("Customer ID: " + loggedInCustomer.getId());
                     AppointmentMenu menu = new AppointmentMenu(manager, scanner);
-                    menu.start(customer.getEmail());
+                    menu.start(loggedInCustomer.getEmail());
                 }
-            } else if (choice.equals("0")) {
+            } else if (choice.equals("3")) {
+                System.out.println("Goodbye :)");
                 return;
             } else {
-                System.out.println("Invalid choice.");
+                System.out.println("Invalid choice. Please enter 1, 2, or 3.");
             }
         }
     }
