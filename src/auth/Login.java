@@ -1,31 +1,40 @@
 package auth;
 
 import customer.Customer;
-
-import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.Scanner;
 
-public class Login {
-    public void login( ArrayList <Customer> customers,Scanner info){
+public class Login implements AuthAction {
+    private final ArrayList<Customer> customers;
 
+    public Login(ArrayList<Customer> customers) {
+        this.customers = customers;
+    }
 
-        System.out.println("enter email: ");
-        String email= info.nextLine();
-        System.out.println("enter password: ");
-        String password= info.nextLine();
-        for(Customer user : customers){
-            if(email.equals(user.getEmail())){
-                while(!user.matchPassword(password)){
-                    System.out.println("password incorrect,please enter valid password");
-                    password= info.nextLine();
+    public Customer login(Scanner input) {
+        System.out.println("Enter email:");
+        String email = input.nextLine();
+
+        System.out.println("Enter password:");
+        String password = input.nextLine();
+
+        for (Customer user : customers) {
+            if (email.equals(user.getEmail())) {
+                while (!user.matchPassword(password)) {
+                    System.out.println("Incorrect password. Try again:");
+                    password = input.nextLine();
                 }
-                System.out.println("email and password are correct");
-               return;
+                System.out.println("Email and password are correct.");
+                return user;
             }
-
-
         }
-        System.out.println("Invalid email. Please enter a valid email address.");
+
+        System.out.println("Invalid email.");
+        return null;
+    }
+
+    @Override
+    public void run(Scanner input) {
+        login(input);
     }
 }
-
