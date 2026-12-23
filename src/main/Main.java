@@ -15,13 +15,12 @@ import inventory.InventoryMenu;
 import inventory.NailPolish;
 import inventory.GelProduct;
 import inventory.NailFile;
+import payment.PricingPaymentMenu;
 
 import java.util.Scanner;
 import java.nio.file.Path;
 import java.io.IOException;
 import storage.StudioStorage;
-
-// StudioManagementMenu için import satırı eklenecek.
 
 public class Main {
 
@@ -102,7 +101,13 @@ public class Main {
         StudioManagementMenu management =
                 new StudioManagementMenu(scanner, appointmentManager);
 
-        StudioStorage storage = new StudioStorage(Path.of("data", "nailart-studio.bin"));
+        PricingPaymentMenu pricingPaymentMenu =
+                new PricingPaymentMenu();
+
+        // Veri kayıt sistemi
+        StudioStorage storage =
+                new StudioStorage(Path.of("data", "nailart-studio.bin"));
+
         if (storage.exists()) {
             try {
                 storage.load(customerMenu, appointmentManager);
@@ -134,8 +139,9 @@ public class Main {
             System.out.println("1. Müşteri İşlemleri");
             System.out.println("2. Stok Yönetimi");
             System.out.println("3. Randevu Yönetimi");
-            System.out.println("4. Çalışan Yönetimi");
-            System.out.println("5. Hizmet Yönetimi");
+            System.out.println("4. Fiyatlandırma ve Ödeme");
+            System.out.println("5. Çalışan Yönetimi");
+            System.out.println("6. Hizmet Yönetimi");
             System.out.println("0. Programdan Çıkış");
             System.out.print("Seçiminiz: ");
 
@@ -156,10 +162,14 @@ public class Main {
                     break;
 
                 case "4":
-                    management.employeeMenu();
+                    pricingPaymentMenu.start(scanner);
                     break;
 
                 case "5":
+                    management.employeeMenu();
+                    break;
+
+                case "6":
                     management.serviceMenu();
                     break;
 
