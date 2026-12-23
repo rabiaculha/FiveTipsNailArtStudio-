@@ -7,6 +7,10 @@ import java.util.List;
 public class AppointmentHistory {
     private final List<Appointment> history = new ArrayList<>();
 
+    public void clear() {
+        history.clear();
+    }
+
     public void record(Appointment appointment) {
         if (appointment == null) {
             throw new IllegalArgumentException(

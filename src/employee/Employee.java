@@ -1,6 +1,29 @@
 package employee;
 
-public class Employee {
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class Employee implements java.io.Serializable {
+
+    private final List<WorkSchedule> workSchedules = new ArrayList<>();
+
+    public List<WorkSchedule> getWorkSchedules() {
+        return Collections.unmodifiableList(workSchedules);
+    }
+
+    public void removeWorkSchedule(String day) {
+        // WorkSchedule normalizes the day name.
+        String normalized = new WorkSchedule(day, "09:00", "18:00").getWorkDay();
+        workSchedules.removeIf(schedule -> schedule.getWorkDay().equals(normalized));
+    }
+
+    public void setWorkSchedule(WorkSchedule schedule) {
+        if (schedule == null) throw new IllegalArgumentException("Çalışma takvimi boş olamaz.");
+        workSchedules.removeIf(existing -> existing.getWorkDay().equals(schedule.getWorkDay()));
+        workSchedules.add(schedule);
+    }
+
 
     private int employeeId;
     private String name;

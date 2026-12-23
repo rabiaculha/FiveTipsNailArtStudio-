@@ -12,6 +12,15 @@ public class ReviewManager {
         reviews = new ArrayList<>();
     }
 
+    public int nextId() {
+        return reviews.stream().mapToInt(Review::getReviewId).max().orElse(0) + 1;
+    }
+
+    public void restoreReviews(List<Review> saved) {
+        reviews.clear();
+        reviews.addAll(saved);
+    }
+
     public void addReview(Review review) {
 
         if (review == null) {

@@ -3,6 +3,12 @@ package main;
 import appointment.AppointmentManager;
 import auth.CustomerMenu;
 import employee.WorkSchedule;
+import employee.Employee;
+import service.Manicure;
+import service.Pedicure;
+import service.GelPolish;
+import service.NailArt;
+import service.NailExtension;
 import inventory.Inventory;
 import inventory.InventoryManager;
 import inventory.InventoryMenu;
@@ -11,6 +17,9 @@ import inventory.GelProduct;
 import inventory.NailFile;
 
 import java.util.Scanner;
+import java.nio.file.Path;
+import java.io.IOException;
+import storage.StudioStorage;
 
 // StudioManagementMenu için import satırı eklenecek.
 
@@ -28,10 +37,32 @@ public class Main {
         AppointmentManager appointmentManager =
                 new AppointmentManager();
 
-        appointmentManager.registerWorkSchedule(
-                "1",
-                new WorkSchedule("Pazartesi", "09:00", "18:00")
+        // Örnek çalışanlar. Personel menüsünden bilgileri düzenlenebilir.
+        appointmentManager.getEmployeeManager().addEmployee(
+                new Employee(1, "Ayşe Kaya", "", "")
         );
+        appointmentManager.getEmployeeManager().addEmployee(
+                new Employee(2, "Zeynep Yılmaz", "", "")
+        );
+        appointmentManager.getEmployeeManager().addEmployee(
+                new Employee(3, "Elif Demir", "", "")
+        );
+        for (int employeeId = 1; employeeId <= 3; employeeId++) {
+            for (String workDay : new String[]{
+                    "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
+            }) {
+                appointmentManager.registerWorkSchedule(
+                        Integer.toString(employeeId), new WorkSchedule(workDay, "09:00", "18:00")
+                );
+            }
+        }
+
+        // Randevuda seçilebilen hizmetler
+        appointmentManager.getServiceManager().addService(new Manicure(1, 500, 45));
+        appointmentManager.getServiceManager().addService(new Pedicure(2, 600, 50));
+        appointmentManager.getServiceManager().addService(new GelPolish(3, 700, 60));
+        appointmentManager.getServiceManager().addService(new NailArt(4, 300, 30));
+        appointmentManager.getServiceManager().addService(new NailExtension(5, 1200, 60));
 
         // Stok yönetimi
         Inventory inventory = new Inventory();
@@ -69,7 +100,32 @@ public class Main {
                 new CustomerMenu(appointmentManager);
 
         StudioManagementMenu management =
-                new StudioManagementMenu(scanner);
+                new StudioManagementMenu(scanner, appointmentManager);
+
+        StudioStorage storage = new StudioStorage(Path.of("data", "nailart-studio.bin"));
+        if (storage.exists()) {
+            try {
+                storage.load(customerMenu, appointmentManager);
+            } catch (IOException e) {
+                System.err.println("Kayıtlar yüklenemedi. Dosya korunuyor: " + e.getMessage());
+                return;
+            }
+        }
+        Runnable save = () -> {
+            try {
+                storage.save(customerMenu, appointmentManager);
+            } catch (IOException e) {
+                System.err.println("Kayıtlar kaydedilemedi: " + e.getMessage());
+            }
+        };
+        customerMenu.setSaveAction(save);
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            try {
+                storage.save(customerMenu, appointmentManager);
+            } catch (IOException e) {
+                System.err.println("Kayıtlar kaydedilemedi: " + e.getMessage());
+            }
+        }));
 
         // Ana menü
         while (true) {
@@ -77,6 +133,7 @@ public class Main {
             System.out.println("\n===== ANA MENÜ =====");
             System.out.println("1. Müşteri İşlemleri");
             System.out.println("2. Stok Yönetimi");
+            System.out.println("3. Randevu Yönetimi");
             System.out.println("4. Çalışan Yönetimi");
             System.out.println("5. Hizmet Yönetimi");
             System.out.println("0. Programdan Çıkış");
@@ -94,6 +151,10 @@ public class Main {
                     inventoryMenu.start();
                     break;
 
+                case "3":
+                    management.appointmentMenu();
+                    break;
+
                 case "4":
                     management.employeeMenu();
                     break;
@@ -109,6 +170,7 @@ public class Main {
                 default:
                     System.out.println("Geçersiz seçim!");
             }
+            save.run();
         }
     }
 }

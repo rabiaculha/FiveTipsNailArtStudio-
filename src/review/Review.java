@@ -3,7 +3,7 @@ package review;
 
 import java.time.LocalDateTime;
 
-public class Review {
+public class Review implements java.io.Serializable {
 
     private int reviewId;
     private int customerId;

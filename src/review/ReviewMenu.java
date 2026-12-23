@@ -7,17 +7,21 @@ import java.util.Scanner;
 
 public class ReviewMenu {
 
-    private ReviewManager reviewManager;
-    private List<Rating> ratings;
-    private RatingCalculator ratingCalculator;
-    private Scanner scanner;
-    private int nextReviewId = 1;
+    private final ReviewManager reviewManager;
+    private final service.ServiceManager services;
+    private final Scanner scanner;
+    private final Runnable saveAction;
 
     public ReviewMenu(Scanner scanner) {
+        this(scanner, new ReviewManager(), null, () -> {});
+    }
+
+    public ReviewMenu(Scanner scanner, ReviewManager reviewManager, service.ServiceManager services,
+                      Runnable saveAction) {
+        this.saveAction = saveAction;
         this.scanner = scanner;
-        this.reviewManager = new ReviewManager();
-        this.ratings = new ArrayList<>();
-        this.ratingCalculator = new RatingCalculator();
+        this.reviewManager = reviewManager;
+        this.services = services;
     }
 
     public void start(int customerId) {
@@ -48,8 +52,8 @@ public class ReviewMenu {
                         break;
 
                     case 3:
-                        double average =
-                                ratingCalculator.calculateAverageRating(ratings);
+                        double average = reviewManager.getReviews().stream()
+                                .mapToInt(Review::getRating).average().orElse(0.0);
 
                         System.out.println("Ortalama puan: "
                                 + String.format("%.2f", average));
@@ -77,6 +81,11 @@ public class ReviewMenu {
         System.out.print("Hizmet ID: ");
         int serviceId = Integer.parseInt(scanner.nextLine());
 
+        if (services != null && services.findService(serviceId) == null) {
+            System.out.println("Hizmet bulunamadı.");
+            return;
+        }
+
         System.out.print("Yorumunuz: ");
         String comment = scanner.nextLine();
 
@@ -84,17 +93,10 @@ public class ReviewMenu {
         int score = Integer.parseInt(scanner.nextLine());
 
         Review review = new Review(
-                nextReviewId, customerId, serviceId, comment, score
+                reviewManager.nextId(), customerId, serviceId, comment, score
         );
-
-        Rating rating = new Rating(
-                nextReviewId, customerId, serviceId, score
-        );
-
         reviewManager.addReview(review);
-        ratings.add(rating);
-
-        nextReviewId++;
+        saveAction.run();
 
         System.out.println("Yorum ve puan başarıyla eklendi!");
     }

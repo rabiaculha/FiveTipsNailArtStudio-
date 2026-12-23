@@ -18,18 +18,13 @@ public class Login extends BaseAuthAction {
         String password = input.nextLine();
 
         for (Customer user : customers) {
-            if (email.equals(user.getEmail())) {
-                while (!user.matchPassword(password)) {
-                    System.out.println("Şifre yanlış. Lütfen tekrar girin: ");
-                    password = input.nextLine();
-                }
-
+            if (email.equalsIgnoreCase(user.getEmail()) && user.matchPassword(password)) {
                 System.out.println("E-posta ve şifre doğru.");
                 return user;
             }
         }
 
-        System.out.println("Geçersiz e-posta. Lütfen geçerli bir e-posta adresi girin.");
+        System.out.println("E-posta veya şifre yanlış.");
         return null;
     }
 

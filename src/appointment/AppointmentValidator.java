@@ -11,6 +11,11 @@ public class AppointmentValidator {
             );
         }
 
+        if (timeSlot != null && date.equals(LocalDate.now())
+                && !timeSlot.getStartTime().isAfter(java.time.LocalTime.now())) {
+            throw new IllegalArgumentException("Geçmiş saatlere randevu alınamaz.");
+        }
+
         if (timeSlot == null) {
             throw new IllegalArgumentException(
                     "Randevunun saat aralığı boş olamaz."

@@ -18,7 +18,11 @@ public class Register extends BaseAuthAction {
         String lastName = input.nextLine();
 
         System.out.println("E-posta: ");
-        String email = input.nextLine();
+        String email = input.nextLine().trim();
+        if (email.isEmpty() || customers.stream().anyMatch(c -> c.getEmail().equalsIgnoreCase(email))) {
+            System.out.println("E-posta boş olamaz veya zaten kayıtlı.");
+            return null;
+        }
 
         System.out.println("Telefon numarası: ");
         String phone = input.nextLine();
@@ -37,7 +41,7 @@ public class Register extends BaseAuthAction {
     @Override
     public Customer run(Scanner input) {
         Customer registeredCustomer = register(input);
-        customers.add(registeredCustomer);
+        if (registeredCustomer != null) customers.add(registeredCustomer);
         return registeredCustomer;
     }
 }

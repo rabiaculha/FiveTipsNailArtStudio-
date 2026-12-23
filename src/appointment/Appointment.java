@@ -2,7 +2,7 @@ package appointment;
 
 import java.time.LocalDate;
 
-public class Appointment implements Reservable {
+public class Appointment implements java.io.Serializable, Reservable {
 
     private final String appointmentId;
     private final String customerId;
@@ -10,6 +10,15 @@ public class Appointment implements Reservable {
     private LocalDate date;
     private TimeSlot timeSlot;
     private AppointmentStatus status;
+    private String serviceName;
+
+    public String getServiceName() {
+        return serviceName;
+    }
+
+    void setServiceName(String serviceName) {
+        this.serviceName = serviceName;
+    }
 
     public Appointment(
             String appointmentId,
@@ -129,6 +138,7 @@ public class Appointment implements Reservable {
     public String toString() {
         return "Randevu " + appointmentId
                 + " | Müşteri " + customerId
+                + (serviceName == null ? "" : " | Hizmet " + serviceName)
                 + " | Çalışan " + employeeId
                 + " | Tarih " + date
                 + " | Saat " + timeSlot

@@ -1,10 +1,28 @@
 package employee;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class EmployeeManager {
 
     private ArrayList<Employee> employees = new ArrayList<>();
+
+    public Employee findEmployee(int employeeId) {
+        for (Employee employee : employees) {
+            if (employee.getEmployeeId() == employeeId) return employee;
+        }
+        return null;
+    }
+
+    public void restoreEmployees(List<Employee> saved) {
+        employees.clear();
+        employees.addAll(saved);
+    }
+
+    public List<Employee> getEmployees() {
+        return Collections.unmodifiableList(employees);
+    }
 
     public void addEmployee(Employee employee) {
         try {
@@ -12,6 +30,9 @@ public class EmployeeManager {
                 throw new IllegalArgumentException("Personel bilgisi boş olamaz.");
             }
 
+            if (employee.getEmployeeId() <= 0 || findEmployee(employee.getEmployeeId()) != null) {
+                throw new IllegalArgumentException("Personel ID pozitif ve benzersiz olmalıdır.");
+            }
             employees.add(employee);
             System.out.println("Personel başarıyla eklendi.");
 

@@ -1,6 +1,6 @@
 package customer;
 
-public class Customer {
+public class Customer implements java.io.Serializable {
     private static int nextId = 1;
 
     private final int id;
@@ -8,7 +8,7 @@ public class Customer {
     private String lastName;
     private String email;
     private String phone;
-    private String password;
+    private String passwordHash;
 
     public Customer(String firstName, String lastName, String email,
                     String phone, String password) {
@@ -17,7 +17,11 @@ public class Customer {
         this.lastName = lastName;
         this.email = email;
         this.phone = phone;
-        this.password = password;
+        this.passwordHash = PasswordHasher.hash(password);
+    }
+
+    public static void restoreNextId(Iterable<Customer> customers) {
+        for (Customer customer : customers) nextId = Math.max(nextId, customer.id + 1);
     }
 
     public int getId() {
@@ -41,6 +45,6 @@ public class Customer {
     }
 
     public boolean matchPassword(String enteredPassword) {
-        return enteredPassword.equals(password);
+        return PasswordHasher.verify(enteredPassword, passwordHash);
     }
 }

@@ -1,5 +1,7 @@
 package appointment;
 
+import employee.Employee;
+import service.Service;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.DateTimeException;
@@ -10,6 +12,8 @@ public class AppointmentMenu {
 
     private final AppointmentManager manager;
     private final Scanner scanner;
+    private Runnable saveAction = () -> {};
+    public void setSaveAction(Runnable action) { this.saveAction = action; }
 
     public AppointmentMenu(AppointmentManager manager, Scanner scanner) {
         this.manager = manager;
@@ -57,6 +61,35 @@ public class AppointmentMenu {
     }
 
     private void createAppointment(String customerId) {
+        if (manager.getServiceManager().getServices().isEmpty()) {
+            System.out.println("Randevu için kayıtlı hizmet bulunmuyor.");
+            return;
+        }
+        System.out.println("Hizmetler");
+        for (Service service : manager.getServiceManager().getServices()) {
+            System.out.println(service.getServiceId() + " - " + service.getServiceName()
+                    + " (" + service.calculateDuration() + " dk, " + service.getPrice() + " TL)");
+        }
+        System.out.print("Hizmet ID: ");
+        int serviceId;
+        try {
+            serviceId = Integer.parseInt(scanner.nextLine().trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Geçerli bir hizmet ID girin.");
+            return;
+        }
+        if (manager.getServiceManager().findService(serviceId) == null) {
+            System.out.println("Hizmet bulunamadı.");
+            return;
+        }
+        if (manager.getEmployeeManager().getEmployees().isEmpty()) {
+            System.out.println("Randevu için kayıtlı çalışan bulunmuyor.");
+            return;
+        }
+        System.out.println("Çalışanlar");
+        for (Employee employee : manager.getEmployeeManager().getEmployees()) {
+            System.out.println(employee.getEmployeeId() + " - " + employee.getName());
+        }
         System.out.print("Çalışan ID: ");
         String employeeId = scanner.nextLine().trim();
 
@@ -66,14 +99,12 @@ public class AppointmentMenu {
         System.out.print("Başlangıç saati (HH:mm): ");
         LocalTime start = LocalTime.parse(scanner.nextLine().trim());
 
-        System.out.print("Bitiş saati (HH:mm): ");
-        LocalTime end = LocalTime.parse(scanner.nextLine().trim());
-
         Appointment appointment = manager.createAppointment(
-                customerId, employeeId, date, start, end
+                customerId, employeeId, serviceId, date, start
         );
 
         System.out.println("Randevu oluşturuldu: " + appointment);
+        saveAction.run();
     }
 
     private void viewAppointments(String customerId) {
@@ -101,6 +132,7 @@ public class AppointmentMenu {
 
                 manager.cancelAppointment(appointmentId);
                 System.out.println("Randevu iptal edildi.");
+                saveAction.run();
                 return;
             }
         }
