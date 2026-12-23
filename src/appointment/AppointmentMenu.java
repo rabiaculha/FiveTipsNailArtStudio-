@@ -1,5 +1,6 @@
 package appointment;
 
+import employee.Employee;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.DateTimeException;
@@ -57,6 +58,14 @@ public class AppointmentMenu {
     }
 
     private void createAppointment(String customerId) {
+        if (manager.getEmployeeManager().getEmployees().isEmpty()) {
+            System.out.println("Randevu için kayıtlı çalışan bulunmuyor.");
+            return;
+        }
+        System.out.println("Çalışanlar");
+        for (Employee employee : manager.getEmployeeManager().getEmployees()) {
+            System.out.println(employee.getEmployeeId() + " - " + employee.getName());
+        }
         System.out.print("Çalışan ID: ");
         String employeeId = scanner.nextLine().trim();
 

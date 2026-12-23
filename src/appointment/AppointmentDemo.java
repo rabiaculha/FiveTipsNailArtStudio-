@@ -1,6 +1,7 @@
 package appointment;
 
 import employee.WorkSchedule;
+import employee.Employee;
 import java.util.Scanner;
 
 public class AppointmentDemo {
@@ -9,6 +10,7 @@ public class AppointmentDemo {
 
         AppointmentManager manager = new AppointmentManager();
 
+        manager.getEmployeeManager().addEmployee(new Employee(1, "Ayşe Kaya", "", ""));
         WorkSchedule schedule = new WorkSchedule(
                 "Pazartesi", "09:00", "18:00"
         );

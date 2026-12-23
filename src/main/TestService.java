@@ -10,11 +10,11 @@ public class TestService {
 
     public static void main(String[] args) {
 
-        Manicure manicure = new Manicure(1, 500, 30);
-        Pedicure pedicure = new Pedicure(2, 600, 40);
+        Manicure manicure = new Manicure(1, 500, 45);
+        Pedicure pedicure = new Pedicure(2, 600, 50);
         GelPolish gelPolish = new GelPolish(3, 800, 60);
-        NailArt nailArt = new NailArt(4, 1000, 90);
-        NailExtension nailExtension = new NailExtension(5, 1500, 120);
+        NailArt nailArt = new NailArt(4, 1000, 30);
+        NailExtension nailExtension = new NailExtension(5, 1500, 60);
 
         manicure.displayServiceInfo();
         System.out.println("Hesaplanan Süre: " + manicure.calculateDuration());

@@ -3,6 +3,7 @@ package main;
 import appointment.AppointmentManager;
 import auth.CustomerMenu;
 import employee.WorkSchedule;
+import employee.Employee;
 import inventory.Inventory;
 import inventory.InventoryManager;
 import inventory.InventoryMenu;
@@ -28,10 +29,25 @@ public class Main {
         AppointmentManager appointmentManager =
                 new AppointmentManager();
 
-        appointmentManager.registerWorkSchedule(
-                "1",
-                new WorkSchedule("Pazartesi", "09:00", "18:00")
+        // Örnek çalışanlar. Personel menüsünden bilgileri düzenlenebilir.
+        appointmentManager.getEmployeeManager().addEmployee(
+                new Employee(1, "Ayşe Kaya", "", "")
         );
+        appointmentManager.getEmployeeManager().addEmployee(
+                new Employee(2, "Zeynep Yılmaz", "", "")
+        );
+        appointmentManager.getEmployeeManager().addEmployee(
+                new Employee(3, "Elif Demir", "", "")
+        );
+        for (int employeeId = 1; employeeId <= 3; employeeId++) {
+            for (String workDay : new String[]{
+                    "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
+            }) {
+                appointmentManager.registerWorkSchedule(
+                        Integer.toString(employeeId), new WorkSchedule(workDay, "09:00", "18:00")
+                );
+            }
+        }
 
         // Stok yönetimi
         Inventory inventory = new Inventory();
@@ -69,7 +85,7 @@ public class Main {
                 new CustomerMenu(appointmentManager);
 
         StudioManagementMenu management =
-                new StudioManagementMenu(scanner);
+                new StudioManagementMenu(scanner, appointmentManager);
 
         // Ana menü
         while (true) {

@@ -1,6 +1,9 @@
 package main;
 
 import employee.Employee;
+import employee.WorkSchedule;
+import appointment.AppointmentManager;
+import appointment.AppointmentStatus;
 import employee.EmployeeManager;
 import service.GelPolish;
 import service.Manicure;
@@ -13,11 +16,14 @@ import java.util.Scanner;
 
 public class StudioManagementMenu {
     private final Scanner scanner;
-    private final EmployeeManager employees = new EmployeeManager();
+    private final EmployeeManager employees;
+    private final AppointmentManager appointments;
     private final ServiceManager services = new ServiceManager();
 
-    public StudioManagementMenu(Scanner scanner) {
+    public StudioManagementMenu(Scanner scanner, AppointmentManager appointments) {
         this.scanner = scanner;
+        this.appointments = appointments;
+        this.employees = appointments.getEmployeeManager();
     }
 
     private Integer readId(String prompt) {
@@ -42,6 +48,7 @@ public class StudioManagementMenu {
             System.out.println("2. Personelleri listele");
             System.out.println("3. Personel güncelle");
             System.out.println("4. Personel sil");
+            System.out.println("5. Çalışma takvimini görüntüle veya düzenle");
             System.out.println("0. Geri dön");
             String choice = readText("Seçiminiz: ").trim();
             switch (choice) {
@@ -51,7 +58,16 @@ public class StudioManagementMenu {
                     String name = readText("Ad soyad: ");
                     String phone = readText("Telefon: ");
                     String email = readText("E-posta: ");
-                    employees.addEmployee(new Employee(id, name, phone, email));
+                    if (id <= 0 || employees.findEmployee(id) != null) {
+                        System.out.println("Personel ID pozitif ve benzersiz olmalıdır.");
+                        break;
+                    }
+                    Employee employee = new Employee(id, name, phone, email);
+                    employees.addEmployee(employee);
+                    for (String day : WorkSchedule.DAYS.subList(0, 6)) {
+                        employee.setWorkSchedule(new WorkSchedule(day, "09:00", "18:00"));
+                    }
+                    System.out.println("Pazartesi–Cumartesi 09:00–18:00 takvimi eklendi.");
                     break;
                 }
                 case "2":
@@ -68,7 +84,43 @@ public class StudioManagementMenu {
                 }
                 case "4": {
                     Integer id = readId("Silinecek personelin ID'si: ");
-                    if (id != null) employees.removeEmployee(id);
+                    if (id != null) {
+                        boolean hasActive = appointments.getAppointmentsByEmployee(id.toString()).stream()
+                                .anyMatch(a -> a.getStatus() == AppointmentStatus.PENDING
+                                        || a.getStatus() == AppointmentStatus.CONFIRMED);
+                        if (hasActive) System.out.println("Aktif randevusu olan personel silinemez.");
+                        else employees.removeEmployee(id);
+                    }
+                    break;
+                }
+                case "5": {
+                    Integer id = readId("Personel ID: ");
+                    if (id == null) break;
+                    Employee employee = employees.findEmployee(id);
+                    if (employee == null) {
+                        System.out.println("Personel bulunamadı.");
+                        break;
+                    }
+                    for (WorkSchedule schedule : employee.getWorkSchedules()) schedule.displaySchedule();
+                    String day = readText("Düzenlenecek gün (görüntülemek için boş bırakın): ").trim();
+                    if (day.isEmpty()) break;
+                    String start = readText("Başlangıç saati (HH:mm) veya izin: ").trim();
+                    if (start.equalsIgnoreCase("izin")) {
+                        try {
+                            employee.removeWorkSchedule(day);
+                            System.out.println("Gün izin günü olarak ayarlandı.");
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("Hata: " + e.getMessage());
+                        }
+                        break;
+                    }
+                    String end = readText("Bitiş saati (HH:mm): ").trim();
+                    try {
+                        employee.setWorkSchedule(new WorkSchedule(day, start, end));
+                        System.out.println("Çalışma takvimi güncellendi.");
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Hata: " + e.getMessage());
+                    }
                     break;
                 }
                 case "0":
@@ -95,7 +147,7 @@ public class StudioManagementMenu {
                 case "2": services.addService(new Pedicure(2, 600, 50)); break;
                 case "3": services.addService(new GelPolish(3, 700, 60)); break;
                 case "4": services.addService(new NailArt(4, 300, 30)); break;
-                case "5": services.addService(new NailExtension(5, 1200, 90)); break;
+                case "5": services.addService(new NailExtension(5, 1200, 60)); break;
                 case "6": services.listServices(); break;
                 case "7": {
                     Integer id = readId("Silinecek hizmet ID: ");

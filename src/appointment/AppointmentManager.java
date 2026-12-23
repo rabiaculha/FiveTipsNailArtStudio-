@@ -1,6 +1,8 @@
 package appointment;
 
 import employee.WorkSchedule;
+import employee.Employee;
+import employee.EmployeeManager;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -20,7 +22,19 @@ public class AppointmentManager {
     private final AppointmentCalendar calendar = new AppointmentCalendar();
     private final AppointmentHistory history = new AppointmentHistory();
 
-    private final Map<String, List<WorkSchedule>> workSchedules = new HashMap<>();
+    private final EmployeeManager employees = new EmployeeManager();
+
+    public EmployeeManager getEmployeeManager() {
+        return employees;
+    }
+
+    public Employee findEmployee(String id) {
+        try {
+            return employees.findEmployee(Integer.parseInt(id));
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
 
     private int nextAppointmentNumber = 1;
 
@@ -33,9 +47,9 @@ public class AppointmentManager {
             throw new IllegalArgumentException("Çalışma takvimi boş olamaz.");
         }
 
-        workSchedules
-                .computeIfAbsent(employeeId, id -> new ArrayList<>())
-                .add(schedule);
+        Employee employee = findEmployee(employeeId);
+        if (employee == null) throw new IllegalArgumentException("Çalışan bulunamadı.");
+        employee.setWorkSchedule(schedule);
     }
 
     public Appointment createAppointment(
@@ -45,6 +59,10 @@ public class AppointmentManager {
             TimeSlot timeSlot) {
 
         validator.validateAppointment(date, timeSlot);
+        if (findEmployee(employeeId) == null) {
+            throw new IllegalArgumentException("Çalışan bulunamadı.");
+        }
+        employeeId = Integer.toString(findEmployee(employeeId).getEmployeeId());
 
         if (!isWithinWorkSchedule(employeeId, date, timeSlot)) {
             throw new IllegalStateException(
@@ -172,11 +190,9 @@ public class AppointmentManager {
             LocalDate date,
             TimeSlot timeSlot) {
 
-        List<WorkSchedule> schedules = workSchedules.get(employeeId);
-
-        if (schedules == null) {
-            return false;
-        }
+        Employee employee = findEmployee(employeeId);
+        if (employee == null) return false;
+        List<WorkSchedule> schedules = employee.getWorkSchedules();
 
         String dayName = date.getDayOfWeek()
                 .getDisplayName(TextStyle.FULL, Locale.forLanguageTag("tr"));

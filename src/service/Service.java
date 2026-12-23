@@ -14,7 +14,7 @@ public abstract class Service {
         this.serviceId = serviceId;
         this.serviceName = serviceName;
         this.price = price;
-        this.estimatedDuration = estimatedDuration;
+        setEstimatedDuration(estimatedDuration);
     }
 
     public int getServiceId() {
@@ -42,6 +42,9 @@ public abstract class Service {
     }
 
     public void setEstimatedDuration(int estimatedDuration) {
+        if (estimatedDuration < 1 || estimatedDuration > 60) {
+            throw new IllegalArgumentException("Hizmet süresi 1–60 dakika arasında olmalıdır.");
+        }
         this.estimatedDuration = estimatedDuration;
     }
 
