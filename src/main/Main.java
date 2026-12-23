@@ -1,4 +1,3 @@
-
 package main;
 
 import appointment.AppointmentManager;
@@ -12,6 +11,8 @@ import inventory.GelProduct;
 import inventory.NailFile;
 
 import java.util.Scanner;
+
+// StudioManagementMenu için import satırı eklenecek.
 
 public class Main {
 
@@ -34,35 +35,50 @@ public class Main {
 
         // Stok yönetimi
         Inventory inventory = new Inventory();
+
         InventoryManager inventoryManager =
                 new InventoryManager(inventory);
 
-        // Örnek ürün
+        // Örnek ürünler
         inventoryManager.addProduct(
                 new NailPolish(
                         1, "Kırmızı Oje", 150,
                         10, 3, "Kırmızı", "Golden Rose"
                 )
         );
+
         inventoryManager.addProduct(
-                new GelProduct(2, "Şeffaf Protez Tırnak Jeli",
-                        250, 8, 2, 30, "Protez Tırnak")
+                new GelProduct(
+                        2, "Şeffaf Protez Tırnak Jeli",
+                        250, 8, 2, 30, "Protez Tırnak"
+                )
         );
 
         inventoryManager.addProduct(
-                new NailFile(3, "Profesyonel Tırnak Törpüsü",
-                        50, 15, 5, 180, "Sünger Törpü")
+                new NailFile(
+                        3, "Profesyonel Tırnak Törpüsü",
+                        50, 15, 5, 180, "Sünger Törpü"
+                )
         );
 
         // Menülerin oluşturulması
         InventoryMenu inventoryMenu =
                 new InventoryMenu(inventoryManager, scanner);
 
+        CustomerMenu customerMenu =
+                new CustomerMenu(appointmentManager);
+
+        StudioManagementMenu management =
+                new StudioManagementMenu(scanner);
+
+        // Ana menü
         while (true) {
 
             System.out.println("\n===== ANA MENÜ =====");
             System.out.println("1. Müşteri İşlemleri");
             System.out.println("2. Stok Yönetimi");
+            System.out.println("4. Çalışan Yönetimi");
+            System.out.println("5. Hizmet Yönetimi");
             System.out.println("0. Programdan Çıkış");
             System.out.print("Seçiminiz: ");
 
@@ -71,14 +87,19 @@ public class Main {
             switch (choice) {
 
                 case "1":
-                    CustomerMenu customerMenu =
-                            new CustomerMenu(appointmentManager);
-
-                    customerMenu.start();
+                    customerMenu.start(scanner);
                     break;
 
                 case "2":
                     inventoryMenu.start();
+                    break;
+
+                case "4":
+                    management.employeeMenu();
+                    break;
+
+                case "5":
+                    management.serviceMenu();
                     break;
 
                 case "0":
