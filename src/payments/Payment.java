@@ -31,7 +31,7 @@ public abstract class Payment implements Payable {
     public double getPaymentAmount() {
         return amount;
     }
-    protected void setPaymentAmount(double amount) {
+    public void setPaymentAmount(double amount) {
     	if(amount<0) {
     		throw new IllegalArgumentException("Odeme tutarı negatif olamaz.");
     	}

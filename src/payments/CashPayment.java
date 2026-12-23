@@ -13,12 +13,12 @@ public class CashPayment extends Payment {
     }
 
     // Verilen nakit tutarin odeme tutarina yetip yetmedigini kontrol eder
-    private boolean hasEnoughCash() {
+    public boolean hasEnoughCash() {
         return givenAmount >= getPaymentAmount();
     }
 
     // Verilen nakit fazlaysa para ustunu hesaplar, degilse 0.0 dondurur
-    private double calculateChange() {
+    public double calculateChange() {
         if (!hasEnoughCash()) {
             return 0.0;
         }
@@ -26,7 +26,7 @@ public class CashPayment extends Payment {
     }
 
     // Verilen nakit eksikse gereken eksik tutari dondurur, degilse 0.0 dondurur
-    private double getMissingAmount() {
+    public double getMissingAmount() {
         if (hasEnoughCash()) {
             return 0.0;
         }

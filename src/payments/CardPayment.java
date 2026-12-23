@@ -18,7 +18,7 @@ public class CardPayment extends Payment {
  }
 
  // Temizlenmis kart numarasini 16 haneli rakam olup olmadigini kontrol eder
- private boolean isCardNumberValidFormat() {
+ public boolean isCardNumberValidFormat() {
      if (cardNumber == null) {
          return false;
      }
@@ -27,7 +27,7 @@ public class CardPayment extends Payment {
  }
 
  // Kart numarasinin son 4 hanesini acikta birakip basini maskeler
- private String getMaskedCardNumber() {
+ public String getMaskedCardNumber() {
      String cleaned = getCleanedCardNumber();
      if (cleaned.length() < 4) {
          return "****";
@@ -37,7 +37,7 @@ public class CardPayment extends Payment {
  }
 
  // Kart numarasindaki bosluklari temizleyip sade halini dondurur
- private String getCleanedCardNumber() {
+ public String getCleanedCardNumber() {
      if (cardNumber == null) {
          return "";
      }

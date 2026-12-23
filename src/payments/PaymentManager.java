@@ -6,7 +6,7 @@ import pricing.PriceAdjustment;
 
 // Odeme akisini yoneten ve polimorfizmi koordine eden sinif
 public class PaymentManager {
-    private final PaymentHistory history;
+    private PaymentHistory history;
 
     public PaymentManager(PaymentHistory history) {
         if (history == null) {
