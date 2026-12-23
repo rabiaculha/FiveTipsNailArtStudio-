@@ -7,13 +7,13 @@ public class AppointmentValidator {
     public void validateAppointment(LocalDate date, TimeSlot timeSlot) {
         if (date == null || date.isBefore(LocalDate.now())) {
             throw new IllegalArgumentException(
-                    "Appointment date cannot be empty or in the past."
+                    "Randevu tarihi boş olamaz veya geçmişte olamaz."
             );
         }
 
         if (timeSlot == null) {
             throw new IllegalArgumentException(
-                    "Appointment time slot cannot be empty."
+                    "Randevunun saat aralığı boş olamaz."
             );
         }
     }

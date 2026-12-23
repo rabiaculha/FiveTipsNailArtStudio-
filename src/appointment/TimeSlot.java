@@ -12,7 +12,7 @@ public TimeSlot(LocalTime startTime, LocalTime endTime) {
     if (startTime == null || endTime == null
             || !startTime.isBefore(endTime)) {
         throw new IllegalArgumentException(
-                "Start time must be before end time."
+                "Başlangıç saati bitiş saatinden önce olmalıdır."
         );
     }
 
@@ -26,7 +26,7 @@ public LocalTime getStartTime() {
 public void setStartTime(LocalTime startTime) {
     if (startTime == null || !startTime.isBefore(endTime)) {
         throw new IllegalArgumentException(
-                "Start time must be before end time."
+                "Başlangıç saati bitiş saatinden önce olmalıdır."
         );
     }
     this.startTime = startTime;
@@ -39,13 +39,13 @@ public LocalTime getEndTime() {
 public void setEndTime(LocalTime endTime) {
     if (endTime == null || !startTime.isBefore(endTime)) {
         throw new IllegalArgumentException(
-                "End time must be after start time."
+                "Bitiş saati başlangıç saatinden sonra olmalıdır."
         );
     }
     this.endTime = endTime;
 }
 public boolean overlaps(TimeSlot other) {  //cakısma kontrolu
-    Objects.requireNonNull(other, "Other time slot cannot be null.");
+    Objects.requireNonNull(other, "Karşılaştırılacak saat aralığı boş olamaz.");
 
     return startTime.isBefore(other.endTime)
             && endTime.isAfter(other.startTime);

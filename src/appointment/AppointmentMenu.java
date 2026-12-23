@@ -46,11 +46,11 @@ public class AppointmentMenu {
                     case "0":
                         return;
                     default:
-                        System.out.println("Invalid choice.");
+                        System.out.println("Geçersiz seçim.");
                 }
             } catch (DateTimeException | IllegalArgumentException
                      | IllegalStateException | NoSuchElementException e) {
-                System.out.println("Error: " + e.getMessage());
+                System.out.println("Hata: " + e.getMessage());
             }
         }
     }
@@ -86,7 +86,7 @@ public class AppointmentMenu {
         }
 
         if (!found) {
-            System.out.println("No appointments found.");
+            System.out.println("Randevu bulunamadı.");
         }
     }
 
@@ -104,7 +104,7 @@ public class AppointmentMenu {
             }
         }
 
-        System.out.println("Appointment not found.");
+        System.out.println("Randevu bulunamadı.");
     }
 
     private void viewHistory(String customerId) {
@@ -117,7 +117,7 @@ public class AppointmentMenu {
         }
 
         if (!found) {
-            System.out.println("No history found.");
+            System.out.println("Geçmiş kaydı bulunamadı.");
         }
     }
 }

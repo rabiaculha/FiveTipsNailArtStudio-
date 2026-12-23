@@ -22,19 +22,19 @@ public class Appointment implements Reservable {
                 || customerId == null || customerId.isBlank()
                 || employeeId == null || employeeId.isBlank()) {
             throw new IllegalArgumentException(
-                    "IDs cannot be empty."
+                    "Kimlikler boş olamaz."
             );
         }
 
         if (date == null || date.isBefore(LocalDate.now())) {
             throw new IllegalArgumentException(
-                    "Date cannot be empty or in the past."
+                    "Tarih boş olamaz veya geçmişte olamaz."
             );
         }
 
         if (timeSlot == null) {
             throw new IllegalArgumentException(
-                    "Time slot cannot be empty."
+                    "Saat aralığı boş olamaz."
             );
         }
 
@@ -77,7 +77,7 @@ public class Appointment implements Reservable {
     public void setDate(LocalDate date) {
         if (date == null || date.isBefore(LocalDate.now())) {
             throw new IllegalArgumentException(
-                    "Date cannot be empty or in the past."
+                    "Tarih boş olamaz veya geçmişte olamaz."
             );
         }
 
@@ -87,7 +87,7 @@ public class Appointment implements Reservable {
     public void setTimeSlot(TimeSlot timeSlot) {
         if (timeSlot == null) {
             throw new IllegalArgumentException(
-                    "Time slot cannot be empty."
+                    "Saat aralığı boş olamaz."
             );
         }
 
@@ -97,7 +97,7 @@ public class Appointment implements Reservable {
     public void confirm() {
         if (status != AppointmentStatus.PENDING) {
             throw new IllegalStateException(
-                    "Only pending appointments can be confirmed."
+                    "Yalnızca bekleyen randevular onaylanabilir."
             );
         }
 
@@ -108,7 +108,7 @@ public class Appointment implements Reservable {
         if (status == AppointmentStatus.COMPLETED
                 || status == AppointmentStatus.CANCELLED) {
             throw new IllegalStateException(
-                    "Completed or already-cancelled appointments cannot be cancelled."
+                    "Tamamlanmış veya zaten iptal edilmiş randevular iptal edilemez."
             );
         }
 
@@ -118,7 +118,7 @@ public class Appointment implements Reservable {
     public void complete() {
         if (status != AppointmentStatus.CONFIRMED) {
             throw new IllegalStateException(
-                    "Only confirmed appointments can be completed."
+                    "Yalnızca onaylanmış randevular tamamlanabilir."
             );
         }
 

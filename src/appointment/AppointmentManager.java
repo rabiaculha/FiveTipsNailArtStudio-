@@ -26,11 +26,11 @@ public class AppointmentManager {
 
     public void registerWorkSchedule(String employeeId, WorkSchedule schedule) {
         if (employeeId == null || employeeId.isBlank()) {
-            throw new IllegalArgumentException("Employee ID cannot be empty.");
+            throw new IllegalArgumentException("Çalışan kimliği boş olamaz.");
         }
 
         if (schedule == null) {
-            throw new IllegalArgumentException("Work schedule cannot be null.");
+            throw new IllegalArgumentException("Çalışma takvimi boş olamaz.");
         }
 
         workSchedules
@@ -48,7 +48,7 @@ public class AppointmentManager {
 
         if (!isWithinWorkSchedule(employeeId, date, timeSlot)) {
             throw new IllegalStateException(
-                    "The appointment is outside the employee's work schedule."
+                    "Randevu çalışanın mesai saatleri dışında."
             );
         }
 
@@ -58,7 +58,7 @@ public class AppointmentManager {
 
         if (!available) {
             throw new IllegalStateException(
-                    "The employee is not available at that time."
+                    "Çalışan bu saatte müsait değil."
             );
         }
 
@@ -120,14 +120,14 @@ public class AppointmentManager {
         if (appointment.getStatus() == AppointmentStatus.CANCELLED
                 || appointment.getStatus() == AppointmentStatus.COMPLETED) {
             throw new IllegalStateException(
-                    "Cancelled or completed appointments cannot be updated."
+                    "İptal edilmiş veya tamamlanmış randevular güncellenemez."
             );
         }
 
         if (!isWithinWorkSchedule(
                 appointment.getEmployeeId(), newDate, newTimeSlot)) {
             throw new IllegalStateException(
-                    "The appointment is outside the employee's work schedule."
+                    "Randevu çalışanın mesai saatleri dışında."
             );
         }
 
@@ -143,7 +143,7 @@ public class AppointmentManager {
 
         if (!available) {
             throw new IllegalStateException(
-                    "The employee is not available at that time."
+                    "Çalışan bu saatte müsait değil."
             );
         }
 
@@ -207,7 +207,7 @@ public class AppointmentManager {
         }
 
         throw new NoSuchElementException(
-                "Appointment not found: " + appointmentId
+                "Randevu bulunamadı: " + appointmentId
         );
     }
 }

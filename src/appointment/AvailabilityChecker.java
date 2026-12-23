@@ -13,7 +13,7 @@ public class AvailabilityChecker {
                 || requestedSlot == null
                 || appointments == null) {
             throw new IllegalArgumentException(
-                    "Availability check data cannot be empty."
+                    "Uygunluk kontrolü için gerekli bilgiler boş olamaz."
             );
         }
 

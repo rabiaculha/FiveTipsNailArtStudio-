@@ -10,14 +10,14 @@ public class AppointmentHistory {
     public void record(Appointment appointment) {
         if (appointment == null) {
             throw new IllegalArgumentException(
-                    "Appointment cannot be null."
+                    "Randevu boş olamaz."
             );
         }
 
         if (appointment.getStatus() != AppointmentStatus.CANCELLED
                 && appointment.getStatus() != AppointmentStatus.COMPLETED) {
             throw new IllegalStateException(
-                    "Only cancelled or completed appointments can be recorded."
+                    "Yalnızca iptal edilmiş veya tamamlanmış randevular geçmişe kaydedilebilir."
             );
         }
 
@@ -31,7 +31,7 @@ public class AppointmentHistory {
     public List<Appointment> getHistoryForCustomer(String customerId) {
         if (customerId == null || customerId.isBlank()) {
             throw new IllegalArgumentException(
-                    "Customer ID cannot be empty."
+                    "Müşteri kimliği boş olamaz."
             );
         }
 

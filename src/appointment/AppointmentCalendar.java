@@ -12,7 +12,7 @@ public class AppointmentCalendar {
 
         if (appointments == null || date == null) {
             throw new IllegalArgumentException(
-                    "Appointments and date cannot be empty."
+                    "Randevular ve tarih boş olamaz."
             );
         }
 
@@ -40,7 +40,7 @@ public class AppointmentCalendar {
 
         if (appointments == null || employeeId == null || employeeId.isBlank()) {
             throw new IllegalArgumentException(
-                    "Appointments and employee ID cannot be empty."
+                    "Randevular ve çalışan kimliği boş olamaz."
             );
         }
 
