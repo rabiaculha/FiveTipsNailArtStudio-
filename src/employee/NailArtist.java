@@ -1,7 +1,7 @@
 
 package employee;
 
-public class NailArtist extends Employee {
+public class NailArtist extends Employee implements Specializable {
 
     private Specialty specialty;
 
@@ -23,6 +23,10 @@ public class NailArtist extends Employee {
 
     public void displayArtistInfo() {
         displayInfo();
+        specialty.displaySpecialty();
+    }
+    @Override
+    public void displaySpecialty() {
         specialty.displaySpecialty();
     }
 }

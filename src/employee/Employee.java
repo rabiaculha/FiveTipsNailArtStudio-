@@ -55,4 +55,7 @@ public class Employee {
         System.out.println("Telefon: " + phone);
         System.out.println("E-posta: " + email);
     }
+    public void displayInfo(String name) {
+        System.out.println("Personel Adı: " + name);
+    }
 }

@@ -51,12 +51,17 @@ public class Main {
         ReviewMenu reviewMenu =
                 new ReviewMenu(scanner);
 
+        CustomerMenu customerMenu = new CustomerMenu(appointmentManager);
+        StudioManagementMenu management = new StudioManagementMenu(scanner);
+
         while (true) {
 
             System.out.println("\n===== ANA MENÜ =====");
             System.out.println("1. Müşteri İşlemleri");
             System.out.println("2. Stok Yönetimi");
             System.out.println("3. Yorum ve Puanlama");
+            System.out.println("4. Personel Yönetimi");
+            System.out.println("5. Hizmet Yönetimi");
             System.out.println("0. Programdan Çıkış");
             System.out.print("Seçiminiz: ");
 
@@ -65,13 +70,8 @@ public class Main {
             switch (choice) {
 
                 case "1":
-                    CustomerMenu customerMenu =
-                            new CustomerMenu(appointmentManager);
-
-                    customerMenu.start();
-
-                    // Müşteri menüsünden çıkınca program sonlanır.
-                    return;
+                    customerMenu.start(scanner);
+                    break;
 
                 case "2":
                     inventoryMenu.start();
@@ -79,6 +79,14 @@ public class Main {
 
                 case "3":
                     reviewMenu.start();
+                    break;
+
+                case "4":
+                    management.employeeMenu();
+                    break;
+
+                case "5":
+                    management.serviceMenu();
                     break;
 
                 case "0":

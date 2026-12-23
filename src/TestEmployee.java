@@ -19,5 +19,6 @@ public class TestEmployee {
         );
 
         senior.displaySeniorInfo();
+        senior.displayInfo("Mehmet");
     }
 }

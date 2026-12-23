@@ -15,8 +15,10 @@ public class CustomerMenu {
     }
 
     public void start() {
-        Scanner scanner = new Scanner(System.in);
+        start(new Scanner(System.in));
+    }
 
+    public void start(Scanner scanner) {
         while (true) {
             System.out.println("1-Kayıt ol, 2-Giriş yap, 3-Çıkış");
             System.out.println("Lütfen seçiminizi girin:");
