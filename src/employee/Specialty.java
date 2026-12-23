@@ -1,6 +1,6 @@
 package employee;
 
-public class Specialty {
+public class Specialty implements java.io.Serializable {
 
     private String specialtyName;
     private String description;

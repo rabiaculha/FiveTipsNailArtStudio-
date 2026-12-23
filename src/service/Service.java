@@ -1,7 +1,7 @@
 
 package service;
 
-public abstract class Service {
+public abstract class Service implements java.io.Serializable {
 
     private int serviceId;
     private String serviceName;

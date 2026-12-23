@@ -18,12 +18,13 @@ public class StudioManagementMenu {
     private final Scanner scanner;
     private final EmployeeManager employees;
     private final AppointmentManager appointments;
-    private final ServiceManager services = new ServiceManager();
+    private final ServiceManager services;
 
     public StudioManagementMenu(Scanner scanner, AppointmentManager appointments) {
         this.scanner = scanner;
         this.appointments = appointments;
         this.employees = appointments.getEmployeeManager();
+        this.services = appointments.getServiceManager();
     }
 
     private Integer readId(String prompt) {
@@ -39,6 +40,37 @@ public class StudioManagementMenu {
     private String readText(String prompt) {
         System.out.print(prompt);
         return scanner.nextLine();
+    }
+
+    public void appointmentMenu() {
+        while (true) {
+            System.out.println("\n--- Randevu Yönetimi ---");
+            System.out.println("1. Randevuları listele");
+            System.out.println("2. Randevu onayla");
+            System.out.println("3. Randevu tamamla");
+            System.out.println("4. Randevu iptal et");
+            System.out.println("0. Geri dön");
+            String choice = readText("Seçiminiz: ").trim();
+            if (choice.equals("0")) return;
+            if (choice.equals("1")) {
+                if (appointments.listAppointments().isEmpty()) System.out.println("Randevu bulunmuyor.");
+                else appointments.listAppointments().forEach(System.out::println);
+                continue;
+            }
+            if (!choice.equals("2") && !choice.equals("3") && !choice.equals("4")) {
+                System.out.println("Geçersiz seçim.");
+                continue;
+            }
+            String id = readText("Randevu ID: ").trim();
+            try {
+                if (choice.equals("2")) appointments.confirmAppointment(id);
+                else if (choice.equals("3")) appointments.completeAppointment(id);
+                else appointments.cancelAppointment(id);
+                System.out.println("Randevu güncellendi.");
+            } catch (IllegalStateException | java.util.NoSuchElementException e) {
+                System.out.println("Hata: " + e.getMessage());
+            }
+        }
     }
 
     public void employeeMenu() {

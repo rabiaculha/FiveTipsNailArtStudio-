@@ -5,7 +5,7 @@ import java.time.LocalTime;
 import java.time.Duration;
 import java.util.Objects;
 
-public class TimeSlot {
+public class TimeSlot implements java.io.Serializable {
     private LocalTime startTime; //kapsülleme
     private LocalTime endTime;
 

@@ -4,7 +4,7 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.Locale;
 
-public class WorkSchedule {
+public class WorkSchedule implements java.io.Serializable {
 
     public static final List<String> DAYS = List.of(
             "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"

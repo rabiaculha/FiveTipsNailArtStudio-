@@ -4,6 +4,11 @@ import appointment.AppointmentManager;
 import auth.CustomerMenu;
 import employee.WorkSchedule;
 import employee.Employee;
+import service.Manicure;
+import service.Pedicure;
+import service.GelPolish;
+import service.NailArt;
+import service.NailExtension;
 import inventory.Inventory;
 import inventory.InventoryManager;
 import inventory.InventoryMenu;
@@ -12,6 +17,9 @@ import inventory.GelProduct;
 import inventory.NailFile;
 
 import java.util.Scanner;
+import java.nio.file.Path;
+import java.io.IOException;
+import storage.StudioStorage;
 
 // StudioManagementMenu için import satırı eklenecek.
 
@@ -48,6 +56,13 @@ public class Main {
                 );
             }
         }
+
+        // Randevuda seçilebilen hizmetler
+        appointmentManager.getServiceManager().addService(new Manicure(1, 500, 45));
+        appointmentManager.getServiceManager().addService(new Pedicure(2, 600, 50));
+        appointmentManager.getServiceManager().addService(new GelPolish(3, 700, 60));
+        appointmentManager.getServiceManager().addService(new NailArt(4, 300, 30));
+        appointmentManager.getServiceManager().addService(new NailExtension(5, 1200, 60));
 
         // Stok yönetimi
         Inventory inventory = new Inventory();
@@ -87,12 +102,38 @@ public class Main {
         StudioManagementMenu management =
                 new StudioManagementMenu(scanner, appointmentManager);
 
+        StudioStorage storage = new StudioStorage(Path.of("data", "nailart-studio.bin"));
+        if (storage.exists()) {
+            try {
+                storage.load(customerMenu, appointmentManager);
+            } catch (IOException e) {
+                System.err.println("Kayıtlar yüklenemedi. Dosya korunuyor: " + e.getMessage());
+                return;
+            }
+        }
+        Runnable save = () -> {
+            try {
+                storage.save(customerMenu, appointmentManager);
+            } catch (IOException e) {
+                System.err.println("Kayıtlar kaydedilemedi: " + e.getMessage());
+            }
+        };
+        customerMenu.setSaveAction(save);
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            try {
+                storage.save(customerMenu, appointmentManager);
+            } catch (IOException e) {
+                System.err.println("Kayıtlar kaydedilemedi: " + e.getMessage());
+            }
+        }));
+
         // Ana menü
         while (true) {
 
             System.out.println("\n===== ANA MENÜ =====");
             System.out.println("1. Müşteri İşlemleri");
             System.out.println("2. Stok Yönetimi");
+            System.out.println("3. Randevu Yönetimi");
             System.out.println("4. Çalışan Yönetimi");
             System.out.println("5. Hizmet Yönetimi");
             System.out.println("0. Programdan Çıkış");
@@ -110,6 +151,10 @@ public class Main {
                     inventoryMenu.start();
                     break;
 
+                case "3":
+                    management.appointmentMenu();
+                    break;
+
                 case "4":
                     management.employeeMenu();
                     break;
@@ -125,6 +170,7 @@ public class Main {
                 default:
                     System.out.println("Geçersiz seçim!");
             }
+            save.run();
         }
     }
 }

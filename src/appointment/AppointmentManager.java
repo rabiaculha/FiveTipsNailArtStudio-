@@ -3,6 +3,8 @@ package appointment;
 import employee.WorkSchedule;
 import employee.Employee;
 import employee.EmployeeManager;
+import service.Service;
+import service.ServiceManager;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -23,6 +25,22 @@ public class AppointmentManager {
     private final AppointmentHistory history = new AppointmentHistory();
 
     private final EmployeeManager employees = new EmployeeManager();
+    private final ServiceManager services = new ServiceManager();
+
+    public ServiceManager getServiceManager() {
+        return services;
+    }
+
+    public Appointment createAppointment(String customerId, String employeeId,
+                                         int serviceId, LocalDate date, LocalTime start) {
+        Service service = services.findService(serviceId);
+        if (service == null) throw new IllegalArgumentException("Hizmet bulunamadı.");
+        if (start == null) throw new IllegalArgumentException("Başlangıç saati boş olamaz.");
+        LocalTime end = start.plusMinutes(service.calculateDuration());
+        Appointment appointment = createAppointment(customerId, employeeId, date, start, end);
+        appointment.setServiceName(service.getServiceName());
+        return appointment;
+    }
 
     public EmployeeManager getEmployeeManager() {
         return employees;
@@ -103,6 +121,19 @@ public class AppointmentManager {
         TimeSlot timeSlot = new TimeSlot(startTime, endTime);
 
         return createAppointment(customerId, employeeId, date, timeSlot);
+    }
+
+    public void restoreAppointments(List<Appointment> saved) {
+        appointments.clear();
+        history.clear();
+        nextAppointmentNumber = 1;
+        for (Appointment appointment : saved) {
+            appointments.add(appointment);
+            if (appointment.getStatus() == AppointmentStatus.CANCELLED
+                    || appointment.getStatus() == AppointmentStatus.COMPLETED) history.record(appointment);
+            int number = Integer.parseInt(appointment.getAppointmentId().substring(2));
+            nextAppointmentNumber = Math.max(nextAppointmentNumber, number + 1);
+        }
     }
 
     public List<Appointment> listAppointments() {

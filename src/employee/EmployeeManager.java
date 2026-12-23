@@ -15,6 +15,11 @@ public class EmployeeManager {
         return null;
     }
 
+    public void restoreEmployees(List<Employee> saved) {
+        employees.clear();
+        employees.addAll(saved);
+    }
+
     public List<Employee> getEmployees() {
         return Collections.unmodifiableList(employees);
     }

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class Employee {
+public class Employee implements java.io.Serializable {
 
     private final List<WorkSchedule> workSchedules = new ArrayList<>();
 
