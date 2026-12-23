@@ -15,8 +15,12 @@ public class ReviewManager {
     public void addReview(Review review) {
 
         if (review == null) {
+            throw new IllegalArgumentException("Yorum boş olamaz.");
+        }
+
+        if (findReview(review.getReviewId()) != null) {
             throw new IllegalArgumentException(
-                    "Yorum boş olamaz."
+                    "Bu yorum ID zaten kullanılıyor."
             );
         }
 
@@ -26,7 +30,6 @@ public class ReviewManager {
     public Review findReview(int reviewId) {
 
         for (Review review : reviews) {
-
             if (review.getReviewId() == reviewId) {
                 return review;
             }
@@ -42,9 +45,7 @@ public class ReviewManager {
         );
 
         if (!removed) {
-            throw new IllegalArgumentException(
-                    "Yorum bulunamadı."
-            );
+            throw new IllegalArgumentException("Yorum bulunamadı.");
         }
     }
 

@@ -11,6 +11,7 @@ public class ReviewMenu {
     private List<Rating> ratings;
     private RatingCalculator ratingCalculator;
     private Scanner scanner;
+    private int nextReviewId = 1;
 
     public ReviewMenu(Scanner scanner) {
         this.scanner = scanner;
@@ -19,7 +20,12 @@ public class ReviewMenu {
         this.ratingCalculator = new RatingCalculator();
     }
 
-    public void start() {
+    public void start(int customerId) {
+
+        if (customerId <= 0) {
+            System.out.println("Geçersiz müşteri. Yorum yapamazsınız.");
+            return;
+        }
 
         while (true) {
             System.out.println("\n===== YORUM VE PUANLAMA =====");
@@ -33,9 +39,8 @@ public class ReviewMenu {
                 int choice = Integer.parseInt(scanner.nextLine());
 
                 switch (choice) {
-
                     case 1:
-                        addReview();
+                        addReview(customerId);
                         break;
 
                     case 2:
@@ -65,15 +70,9 @@ public class ReviewMenu {
         }
     }
 
-    private void addReview() {
+    private void addReview(int customerId) {
 
         System.out.println("\n----- YORUM EKLE -----");
-
-        System.out.print("Yorum ID: ");
-        int reviewId = Integer.parseInt(scanner.nextLine());
-
-        System.out.print("Müşteri ID: ");
-        int customerId = Integer.parseInt(scanner.nextLine());
 
         System.out.print("Hizmet ID: ");
         int serviceId = Integer.parseInt(scanner.nextLine());
@@ -85,15 +84,17 @@ public class ReviewMenu {
         int score = Integer.parseInt(scanner.nextLine());
 
         Review review = new Review(
-                reviewId, customerId, serviceId, comment, score
+                nextReviewId, customerId, serviceId, comment, score
         );
 
         Rating rating = new Rating(
-                reviewId, customerId, serviceId, score
+                nextReviewId, customerId, serviceId, score
         );
 
         reviewManager.addReview(review);
         ratings.add(rating);
+
+        nextReviewId++;
 
         System.out.println("Yorum ve puan başarıyla eklendi!");
     }
