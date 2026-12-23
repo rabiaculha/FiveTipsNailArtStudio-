@@ -36,7 +36,7 @@ public class Main {
         AppointmentManager appointmentManager =
                 new AppointmentManager();
 
-        // Örnek çalışanlar. Personel menüsünden bilgileri düzenlenebilir.
+        // Örnek çalışanlar
         appointmentManager.getEmployeeManager().addEmployee(
                 new Employee(1, "Ayşe Kaya", "", "")
         );
@@ -46,12 +46,15 @@ public class Main {
         appointmentManager.getEmployeeManager().addEmployee(
                 new Employee(3, "Elif Demir", "", "")
         );
+
         for (int employeeId = 1; employeeId <= 3; employeeId++) {
             for (String workDay : new String[]{
-                    "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
+                    "Pazartesi", "Salı", "Çarşamba",
+                    "Perşembe", "Cuma", "Cumartesi"
             }) {
                 appointmentManager.registerWorkSchedule(
-                        Integer.toString(employeeId), new WorkSchedule(workDay, "09:00", "18:00")
+                        Integer.toString(employeeId),
+                        new WorkSchedule(workDay, "09:00", "18:00")
                 );
             }
         }
@@ -116,6 +119,7 @@ public class Main {
                 return;
             }
         }
+
         Runnable save = () -> {
             try {
                 storage.save(customerMenu, appointmentManager);
@@ -123,7 +127,9 @@ public class Main {
                 System.err.println("Kayıtlar kaydedilemedi: " + e.getMessage());
             }
         };
+
         customerMenu.setSaveAction(save);
+
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             try {
                 storage.save(customerMenu, appointmentManager);
@@ -180,6 +186,7 @@ public class Main {
                 default:
                     System.out.println("Geçersiz seçim!");
             }
+
             save.run();
         }
     }
