@@ -27,7 +27,7 @@ public class CardPayment extends Payment {
  }
 
  // Kart numarasinin son 4 hanesini acikta birakip basini maskeler
- public String getMaskedCardNumber() {
+ private String getMaskedCardNumber() {
      String cleaned = getCleanedCardNumber();
      if (cleaned.length() < 4) {
          return "****";
@@ -37,7 +37,7 @@ public class CardPayment extends Payment {
  }
 
  // Kart numarasindaki bosluklari temizleyip sade halini dondurur
- public String getCleanedCardNumber() {
+ private String getCleanedCardNumber() {
      if (cardNumber == null) {
          return "";
      }
@@ -72,6 +72,7 @@ public class CardPayment extends Payment {
      if (!validatePayment()) {
          throw new IllegalArgumentException("Gecersiz kart numarasi veya tutar ile odeme yapilamaz.");
      }
+     assignPaymentId();
      this.status = "TAMAMLANDI";
      System.out.println(getPaymentMethodName() +" yontemi ile "+ getPaymentAmount() + " TL odeme tamamlandi (Kart Sahibi: " + cardHolder + " | Kart: " + getMaskedCardNumber() + ")");
      return true;

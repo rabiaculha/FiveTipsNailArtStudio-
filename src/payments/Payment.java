@@ -13,11 +13,13 @@ public abstract class Payment implements Payable {
     protected LocalDateTime paymentDate;
 
     public Payment(String customerName, double amount) {
-        this.paymentId = "PAY-" + (counter++);
         this.customerName = customerName;
         this.amount = amount;
         this.status = "BEKLIYOR";
         this.paymentDate = LocalDateTime.now();
+    }
+    protected void assignPaymentId() {
+    	this.paymentId="PAY-"+counter++;
     }
     
     public String getPaymentId() {

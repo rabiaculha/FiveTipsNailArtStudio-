@@ -62,6 +62,7 @@ public class CashPayment extends Payment {
         if (!hasEnoughCash()) {
             throw new IllegalArgumentException("Verilen nakit tutar odeme icin yeterli degil.");
         }
+        assignPaymentId();
         this.status = "TAMAMLANDI";
         System.out.println(getPaymentMethodName() +" yontemi ile "+getPaymentAmount()  +" TL odemesi tamamlandi ( Musteri: " + customerName + " | Para ustu: " + calculateChange() + " TL)");
         return true;
