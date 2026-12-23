@@ -19,13 +19,13 @@ public class AppointmentMenu {
     public void start(String customerId) {
 
         while (true) {
-            System.out.println("\n--- Appointment Menu ---");
-            System.out.println("1. Create appointment");
-            System.out.println("2. View my appointments");
-            System.out.println("3. Cancel appointment");
-            System.out.println("4. View my history");
-            System.out.println("0. Back");
-            System.out.print("Enter your choice: ");
+            System.out.println("\n--- Randevu Menüsü ---");
+            System.out.println("1. Randevu oluştur");
+            System.out.println("2. Randevularımı görüntüle");
+            System.out.println("3. Randevuyu iptal et");
+            System.out.println("4. Randevu geçmişimi görüntüle");
+            System.out.println("0. Geri dön");
+            System.out.print("Seçiminizi girin: ");
 
             String choice = scanner.nextLine();
 
@@ -48,31 +48,32 @@ public class AppointmentMenu {
                     default:
                         System.out.println("Geçersiz seçim.");
                 }
-            } catch (DateTimeException | IllegalArgumentException
-                     | IllegalStateException | NoSuchElementException e) {
+            } catch (DateTimeException e) {
+                System.out.println("Hata: Tarihi YYYY-MM-DD, saati HH:mm biçiminde girin.");
+            } catch (IllegalArgumentException | IllegalStateException | NoSuchElementException e) {
                 System.out.println("Hata: " + e.getMessage());
             }
         }
     }
 
     private void createAppointment(String customerId) {
-        System.out.print("Employee ID: ");
+        System.out.print("Çalışan ID: ");
         String employeeId = scanner.nextLine().trim();
 
-        System.out.print("Date (YYYY-MM-DD): ");
+        System.out.print("Tarih (YYYY-MM-DD): ");
         LocalDate date = LocalDate.parse(scanner.nextLine().trim());
 
-        System.out.print("Start time (HH:mm): ");
+        System.out.print("Başlangıç saati (HH:mm): ");
         LocalTime start = LocalTime.parse(scanner.nextLine().trim());
 
-        System.out.print("End time (HH:mm): ");
+        System.out.print("Bitiş saati (HH:mm): ");
         LocalTime end = LocalTime.parse(scanner.nextLine().trim());
 
         Appointment appointment = manager.createAppointment(
                 customerId, employeeId, date, start, end
         );
 
-        System.out.println("Appointment created: " + appointment);
+        System.out.println("Randevu oluşturuldu: " + appointment);
     }
 
     private void viewAppointments(String customerId) {
@@ -91,7 +92,7 @@ public class AppointmentMenu {
     }
 
     private void cancelAppointment(String customerId) {
-        System.out.print("Appointment ID: ");
+        System.out.print("Randevu ID: ");
         String appointmentId = scanner.nextLine().trim();
 
         for (Appointment appointment : manager.listAppointments()) {
@@ -99,7 +100,7 @@ public class AppointmentMenu {
                     && appointment.getCustomerId().equals(customerId)) {
 
                 manager.cancelAppointment(appointmentId);
-                System.out.println("Appointment cancelled.");
+                System.out.println("Randevu iptal edildi.");
                 return;
             }
         }

@@ -11,23 +11,23 @@ public class Register extends BaseAuthAction {
     }
 
     public Customer register(Scanner input) {
-        System.out.println("FirstName: ");
+        System.out.println("Ad: ");
         String firstName = input.nextLine();
 
-        System.out.println("LastName: ");
+        System.out.println("Soyad: ");
         String lastName = input.nextLine();
 
-        System.out.println("Email: ");
+        System.out.println("E-posta: ");
         String email = input.nextLine();
 
-        System.out.println("Phone Number: ");
+        System.out.println("Telefon numarası: ");
         String phone = input.nextLine();
 
-        System.out.println("Password: ");
+        System.out.println("Şifre: ");
         String password = input.nextLine();
 
         while (password.length() < 8 || password.length() > 14) {
-            System.out.print("Please enter a valid password: ");
+            System.out.print("Lütfen 8–14 karakter arasında bir şifre girin: ");
             password = input.nextLine();
         }
 

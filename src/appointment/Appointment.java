@@ -127,11 +127,11 @@ public class Appointment implements Reservable {
 
     @Override
     public String toString() {
-        return "Appointment " + appointmentId
-                + " | Customer " + customerId
-                + " | Employee " + employeeId
-                + " | Date " + date
-                + " | Time " + timeSlot
-                + " | Status " + status;
+        return "Randevu " + appointmentId
+                + " | Müşteri " + customerId
+                + " | Çalışan " + employeeId
+                + " | Tarih " + date
+                + " | Saat " + timeSlot
+                + " | Durum " + status.getDisplayName();
     }
 }

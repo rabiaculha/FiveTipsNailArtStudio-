@@ -11,25 +11,25 @@ public class Login extends BaseAuthAction {
     }
 
     public Customer login(Scanner input) {
-        System.out.println("Enter email: ");
+        System.out.println("E-posta adresinizi girin: ");
         String email = input.nextLine();
 
-        System.out.println("Enter password: ");
+        System.out.println("Şifrenizi girin: ");
         String password = input.nextLine();
 
         for (Customer user : customers) {
             if (email.equals(user.getEmail())) {
                 while (!user.matchPassword(password)) {
-                    System.out.println("Password incorrect. Please enter it again: ");
+                    System.out.println("Şifre yanlış. Lütfen tekrar girin: ");
                     password = input.nextLine();
                 }
 
-                System.out.println("Email and password are correct");
+                System.out.println("E-posta ve şifre doğru.");
                 return user;
             }
         }
 
-        System.out.println("Invalid email. Please enter a valid email address.");
+        System.out.println("Geçersiz e-posta. Lütfen geçerli bir e-posta adresi girin.");
         return null;
     }
 

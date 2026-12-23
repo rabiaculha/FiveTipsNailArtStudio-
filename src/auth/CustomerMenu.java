@@ -18,29 +18,29 @@ public class CustomerMenu {
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
-            System.out.println("1-register, 2-login, 3-exit");
-            System.out.println("Please enter your choice:");
+            System.out.println("1-Kayıt ol, 2-Giriş yap, 3-Çıkış");
+            System.out.println("Lütfen seçiminizi girin:");
             String choice = scanner.nextLine();
 
             if (choice.equals("1")) {
                 AuthAction action = new Register(customers);
                 action.run(scanner);
-                System.out.println("Registration successful.");
+                System.out.println("Kayıt başarılı.");
             } else if (choice.equals("2")) {
                 AuthAction action = new Login(customers);
                 Customer loggedInCustomer = action.run(scanner);
 
                 if (loggedInCustomer != null) {
-                    System.out.println("Welcome, " + loggedInCustomer.getFirstName());
-                    System.out.println("Customer ID: " + loggedInCustomer.getId());
+                    System.out.println("Hoş geldiniz, " + loggedInCustomer.getFirstName());
+                    System.out.println("Müşteri ID: " + loggedInCustomer.getId());
                     AppointmentMenu menu = new AppointmentMenu(manager, scanner);
                     menu.start(loggedInCustomer.getEmail());
                 }
             } else if (choice.equals("3")) {
-                System.out.println("Goodbye :)");
+                System.out.println("Görüşmek üzere :)");
                 return;
             } else {
-                System.out.println("Invalid choice. Please enter 1, 2, or 3.");
+                System.out.println("Geçersiz seçim. Lütfen 1, 2 veya 3 girin.");
             }
         }
     }
