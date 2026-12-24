@@ -30,6 +30,7 @@ public class Login extends BaseAuthAction {
 
     @Override
     public Customer run(Scanner input) {
+
         return login(input);
     }
 }

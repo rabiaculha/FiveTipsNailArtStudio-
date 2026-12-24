@@ -132,6 +132,7 @@ public class Main {
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             try {
+
                 storage.save(customerMenu, appointmentManager);
             } catch (IOException e) {
                 System.err.println("Kayıtlar kaydedilemedi: " + e.getMessage());
