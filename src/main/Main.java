@@ -105,7 +105,7 @@ public class Main {
                 new StudioManagementMenu(scanner, appointmentManager);
 
         PricingPaymentMenu pricingPaymentMenu =
-                new PricingPaymentMenu();
+                new PricingPaymentMenu(appointmentManager.getServiceManager());
 
         // Veri kayıt sistemi
         StudioStorage storage =
