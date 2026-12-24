@@ -1,6 +1,9 @@
 package customer;
 
-public class Customer {
+import java.io.Serializable;
+
+public class Customer implements Serializable {
+    private static final long serialVersionUID = -1017385639204097037L;
     private static int nextId = 1;
 
     private final int id;
